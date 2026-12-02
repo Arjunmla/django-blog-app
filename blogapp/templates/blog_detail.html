@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    {% if blog.image %}
+
+    <img src="{{ blog.image.url }}"
+         class="card-img-top"
+         style="height:450px; object-fit:cover;">
+
+    {% endif %}
+
+    <div class="card-body">
+
+        <h1>{{ blog.title }}</h1>
+
+        <hr>
+
+        <p>
+
+            <strong>Author :</strong>
+
+            {{ blog.author }}
+
+        </p>
+
+        <p>
+
+            <strong>Category :</strong>
+
+            {{ blog.category }}
+
+        </p>
+
+        <p>
+
+            <strong>Status :</strong>
+
+            {{ blog.status }}
+
+        </p>
+
+        <p>
+
+            <strong>Created :</strong>
+
+            {{ blog.created_at }}
+
+        </p>
+
+        <hr>
+
+        <p style="text-align:justify;">
+
+            {{ blog.content }}
+
+        </p>
+
+        <a href="{% url 'update_blog' blog.id %}"
+           class="btn btn-warning">
+
+            Edit
+
+        </a>
+
+        <a href="{% url 'delete_blog' blog.id %}"
+           class="btn btn-danger">
+
+            Delete
+
+        </a>
+
+        <a href="{% url 'blogs' %}"
+           class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

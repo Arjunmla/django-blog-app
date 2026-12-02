@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 mx-auto text-center" style="max-width: 400px;">
+    <h3>Profile Picture</h3>
+
+    {% if user.profile.image %}
+        <img src="{{ user.profile.image.url }}" width="150" height="150" class="rounded-circle mx-auto mb-3" style="object-fit: cover;">
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="mb-4">
+
+All Blogs
+
+</h1>
+
+<div class="row">
+
+{% for blog in blogs %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100">
+
+{% if blog.image %}
+
+<img src="{{ blog.image.url }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+
+{% endif %}
+
+<div class="card-body">
+
+<h3>
+
+{{ blog.title }}
+
+</h3>
+
+<p>
+
+<strong>Author :</strong>
+
+{{ blog.author }}
+
+</p>
+
+<p>
+
+<strong>Category :</strong>
+
+{{ blog.category }}
+
+</p>
+
+<p>
+
+{{ blog.content|truncatewords:18 }}
+
+</p>
+
+</div>
+
+<div class="card-footer">
+
+<a href="{% url 'blog_detail' blog.id %}"
+class="btn btn-primary">
+
+Read
+
+</a>
+
+<a href="{% url 'update_blog' blog.id %}"
+class="btn btn-warning">
+
+Edit
+
+</a>
+
+<a href="{% url 'delete_blog' blog.id %}"
+class="btn btn-danger">
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h3>No Blogs Found</h3>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
